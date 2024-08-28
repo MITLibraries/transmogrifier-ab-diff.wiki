@@ -1,4 +1,4 @@
-## Core Functions:
+## Core Functions
 
 ### `init_job`
 
@@ -99,80 +99,58 @@ e.g. /my/weird/local/path/abstuff/...
   - metrics filename: `str`
 
 
-CLI commands:
+## CLI commands
 
-init-job
-
-arguments
-
-job-directory / d: [required] location where Job is to be created, can be anywhere
-
-message: [optional] message added to job.json
-
-both passed to init_job
-
-transmogrifier-a-sha / a: [required] git commit SHA of transmogrifier to build
-
-transmogrifier-b-sha / b: [required] git commit SHA of transmogrifier to build
-
-both passed to build_ab_images
-
-actions
-
-runs init_job → build_ab_images
+### `init-job`
+- arguments
+  - `job-directory` / `d`: [required] location where Job is to be created, can be anywhere
+  - `message` / `m`: [optional] message added to job.json
+    - both passed to init_job
+  - `transmogrifier-a-sha` / `a`: [required] git commit SHA of transmogrifier to build
+  - `transmogrifier-b-sha` / `b`: [required] git commit SHA of transmogrifier to build
+    - both passed to build_ab_images
+- actions
+  - runs init_job → build_ab_images
 
 
-run-diff
-
-arguments
-
-job-directory / d: [required] Job directory
-
-message: [optional] message added to run.json
-
-both passed to init_run
-
-input-files / i: [required] list of S3 (or local?) files to be transformed in A/B runs
-
-passed to run_ab_transforms
-
-actions
-
-reads job.json
-
-here we get transmog image names from to pass to run_ab_transforms
-
-runs init_run → run_ab_transforms → collate_ab_transforms → calc_ab_record_diffs → calc_ab_metrics
+### `run-diff`
+- arguments
+  - `job-directory` / `d`: [required] Job directory
+  - `message` / `m`: [optional] message added to run.json
+    - both passed to init_run
+  - `input-files` / `i`: [required] list of S3 (or local?) files to be transformed in A/B runs
+    - passed to `run_ab_transforms`
+- actions
+  - reads `job.json`
+    - here we get transmog image names from to pass to run_ab_transforms
+  - runs `init_run` → `run_ab_transforms` → `collate_ab_transforms` → `calc_ab_record_diffs` → `calc_ab_metrics`
 
 
-view-diffs
+### `view-diff`
+- arguments
+  - `job-directory` / `d`: [required] provide working directory of Job
+- actions
+  - runs Flask app with an env var set to Job directory (this is then used throughout Flask app)
+  - reads Job directory and crawls Runs directories, provides table of runs (with messages if included)
+  - rest of functionality as outlined…
 
-arguments
+#### Example CLI commands
 
-job: [required] provide working directory of Job
-
-actions
-
-runs Flask app with an env var set to Job directory (this is then used throughout Flask app)
-
-reads Job directory and crawls Runs directories, provides table of runs (with messages if included)
-
-rest of functionality as outlined…
-
-Example CLI commands
-
+```shell
 pipenv run abdiff init-job \
 --job-directory output/super-job \
 --transmogrifier-a-sha abc123 \
 --transmogrifier-b-sha def456
+```
 
-
-
+```shell
+# Run 1
 pipenv run abdiff run-diff \
 --job-directory output/super-job \
 --input-files s3://alma.xml,s3://aspace.xml,...
 
+# Run 2
 pipenv run abdiff run-diff \
 --job-directory output/super-job \
 --input-files s3://libguides.xml
-
+```
