@@ -4,12 +4,12 @@
 
 - arguments
   - `job_directory`: [required]
-  - `message`: [optional] message to include in job.json
+  - `message`: [optional] message to include in `job.json`
 - actions
   - creates job directory; throw exception if exists
-  - creates job.json with job initial details: job working directory and message
+  - creates `job.json` with job initial details: job working directory and message
 - returns
-  - job directory: str
+  - job directory: `str`
 
 
 ### `build_ab_images`
@@ -19,9 +19,9 @@
   - `commit_sha_b`: [required]
 - actions
   - builds A/B images of Transmogrifier based on A/B git commits SHAs provided
-  - updates job.json with these newly created Docker image names
+  - updates `job.json` with these newly created Docker image names
 - returns
-  - Docker A/B image names: tuple[str, str]
+  - Docker A/B image names: `tuple[str, str]`
 
 
 ### `init_run` (NEW)
@@ -31,11 +31,11 @@
   - `message`: [optional] message to include in run.json
 - actions
   - creates run directory as sub-directory of <JOB DIR>/runs
-  - name is YYYY-MM-DD_HH-MM-SS timestamp as the name
+  - name is `YYYY-MM-DD_HH-MM-SS` timestamp as the name
   - throw exception if Job directory doesn’t exist
-  - clones job.json and creates run.json with run details: run working directory, message, timestamp, etc.
+  - clones `job.json` and creates run.json with run details: run working directory, message, timestamp, etc.
 - returns
-  - run directory: str
+  - run directory: `str`
 
 
 ### `run_ab_transforms`
@@ -48,15 +48,15 @@ e.g. s3://my_bucket/transmog-ab/super-job/runs/2024-08-13_13-01-44
 e.g. /my/weird/local/path/abstuff/...
 ```
 
-  - image_name_a: [required] docker image of Transmogrifier version A
-  - image_name_b: [required] docker image of Transmogrifier version B
-  - input_files: [required] list of S3 (or local?) files to be transformed in A/B runs
+  - `image_name_a`: [required] docker image of Transmogrifier version A
+  - `image_name_b`: [required] docker image of Transmogrifier version B
+  - `input_files`: [required], `list[str]` list of S3 (or local?) files to be transformed in A/B runs
 - actions
   - reads input files, runs A/B transforms for all files
-  - creates transformed/a and transformed/b sub-directories under <JOB>/runs/<RUN> directory
-  - updates run.json with the input files used
+  - creates transformed/a and transformed/b sub-directories under `<JOB>/runs/<RUN>` directory
+  - updates `run.json` with the input files used
 - returns
-  - tuple of a/b transformed files: tuple[list, list]
+  - tuple of a/b transformed files: `tuple[list, list]`
     - paths are relative to run directory, e.g.
 ```
 (
@@ -70,8 +70,8 @@ e.g. /my/weird/local/path/abstuff/...
   - `run_directory`: [required]
   - `transformed_files`: [required] tuple of A/B transformed filepaths
 - actions
-  - utilizes transformed A/B files from <JOB>/runs/<RUN>/transformed/a|b directories
-  - creates new parquet file collage_ab.parquet under run directory
+  - utilizes transformed A/B files from `<JOB>/runs/<RUN>/transformed/a|b` directories
+  - creates new parquet file `collage_ab.parquet` under run directory
 - returns
   - parquet filename: `str`
 
@@ -82,7 +82,7 @@ e.g. /my/weird/local/path/abstuff/...
   - `collate_file`: [required] parquet filepath with collated records
 - actions
   - creates diff for each record
-  - writes new diff_ab.parquet
+  - writes new `diff_ab.parquet`
 - returns
   - parquet filename: `str`
 
@@ -93,8 +93,8 @@ e.g. /my/weird/local/path/abstuff/...
   - `diff_file`: [required] parquet filepath with collated records and diff
 - actions
   - generates metrics
-  - writes metrics.json to run directory
-    - maybe they get written to the run.json?
+  - writes `metrics.json` to run directory
+    - consider they get added to `run.json`?
 - returns
   - metrics filename: `str`
 
@@ -108,9 +108,9 @@ e.g. /my/weird/local/path/abstuff/...
     - both passed to init_job
   - `transmogrifier-a-sha` / `a`: [required] git commit SHA of transmogrifier to build
   - `transmogrifier-b-sha` / `b`: [required] git commit SHA of transmogrifier to build
-    - both passed to build_ab_images
+    - both passed to `build_ab_images`
 - actions
-  - runs init_job → build_ab_images
+  - runs `init_job` → `build_ab_images`
 
 
 ### `run-diff`
