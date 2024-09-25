@@ -73,7 +73,7 @@ e.g. /my/weird/local/path/abstuff/...
   - utilizes transformed A/B files from `<JOB>/runs/<RUN>/transformed/a|b` directories
   - creates new parquet file `collage_ab.parquet` under run directory
 - returns
-  - parquet filename: `str`
+  - directory holding parquet files with collated A/B versions: `str`
 
 
 ### `calc_ab_record_diffs`
@@ -84,7 +84,7 @@ e.g. /my/weird/local/path/abstuff/...
   - creates diff for each record
   - writes new `diff_ab.parquet`
 - returns
-  - parquet filename: `str`
+  - directory holding parquet files with diffs: `str`
 
 
 ### `calc_ab_metrics`
@@ -96,7 +96,7 @@ e.g. /my/weird/local/path/abstuff/...
   - writes `metrics.json` to run directory
     - consider they get added to `run.json`?
 - returns
-  - metrics filename: `str`
+  - metrics dictionary: `dict`
 
 
 ## CLI commands
