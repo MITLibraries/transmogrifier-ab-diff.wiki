@@ -71,9 +71,9 @@ e.g. /my/weird/local/path/abstuff/...
   - `transformed_files`: [required] tuple of A/B transformed filepaths
 - actions
   - utilizes transformed A/B files from `<JOB>/runs/<RUN>/transformed/a|b` directories
-  - creates new parquet file `collage_ab.parquet` under run directory
+  - creates dataset of parquet files under `<JOB>/runs/<RUN>/collated/*.parquet`
 - returns
-  - directory holding parquet files with collated A/B versions: `str`
+  - directorey of collated parquet dataset: `str`
 
 
 ### `calc_ab_diffs`
@@ -82,7 +82,7 @@ e.g. /my/weird/local/path/abstuff/...
   - `collated_directory`: [required] directory filepath with collated parquet files
 - actions
   - creates diff for each record
-  - writes new `diff_ab.parquet`
+  - creates dataset of parquet files under `<JOB>/runs/<RUN>/diffs/*.parquet`
 - returns
   - directory holding parquet files with diffs: `str`
 
