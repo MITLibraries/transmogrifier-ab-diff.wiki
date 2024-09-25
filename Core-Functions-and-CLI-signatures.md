@@ -76,10 +76,10 @@ e.g. /my/weird/local/path/abstuff/...
   - directory holding parquet files with collated A/B versions: `str`
 
 
-### `calc_ab_record_diffs`
+### `calc_ab_diffs`
 - arguments
   - `run_directory`: [required]
-  - `collate_file`: [required] parquet filepath with collated records
+  - `collated_directory`: [required] directory filepath with collated parquet files
 - actions
   - creates diff for each record
   - writes new `diff_ab.parquet`
